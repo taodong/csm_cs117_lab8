@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+<div class="row">
+    <div class="col-12 text-center">
+        <h1 class="text-primary">CSM CIS 117 Lab 8 - Django</h1>
+        <h3>Tao Dong</h3>
+    </div>
+</div>
+<div class="row">
+    <div class="col-12">
+        <h3 class="text-success">Django Notes</h3>
+    <div>
+</div>
+<div class="row">
+    <div class="col-12 has-code-block">
+        <p><i class="fa-solid fa-hammer"></i> <strong>Install Django on Mac</strong></p>
+        <p>1. Setup and start Python Virtual Invironment</p>
+<pre class="bg-light"><code>
+    python3 -m venv my_env
+    source venv/bin/activate
+</code></pre>
+        <p>2. Install Django</p>
+        <div class="code-block">
+<pre class="bg-light"><code>
+    pip install django
+</code></pre>
+        </div>
+</div>
+<div class="row">
+    <div class="col-12 has-code-block">
+        <p><i class="fa-solid fa-box-open"></i> <strong>Create New Website</strong></p>
+        <p>1. Start a project</p>
+<pre class="bg-light"><code>
+    django-admin startproject cis117-lab8
+</code></pre>
+        <p>2. Add an application <span class="text-warning">notes</span></p>
+<pre class="bg-light"><code>
+    cd cis117-lab8
+    python3 manage.py startapp notes
+</code></pre>  
+        <p>3. Add app <span class="text-warning">notes</span> in <i class="fa-solid fa-file"></i> <span class="text-success">settings.py</span> </p>
+<pre class="bg-light"><code>
+    INSTALLED_APPS = [
+        ..., // Existing apps
+        'notes',
+    ]
+</code></pre>          
+    </div>
+</div>
+<div class="row">
+    <div class="col-12 has-code-block">
+        <p><i class="fa-solid fa-puzzle-piece"></i> <strong>Configure Bootstrap 5</strong></p>
+        <p>1. Install django-bootstrap5</p>
+<pre class="bg-light"><code>
+    pip install django-bootstrap5
+</code></pre>
+        <p>2. Add following configuration in <i class="fa-solid fa-file"></i> <span class="text-success">settings.py</span> </p>
+<pre class="bg-light"><code>
+    INSTALLED_APPS = [
+        ..., // Existing apps
+        'django_bootstrap5',
+    ],
+
+    STATIC_URL = '/static/'
+</code></pre>
+        <p>3. Create base template <i class="fa-solid fa-file"></i> <span class="text-success">templates/base.html</span> and global css file <i class="fa-solid fa-file"></i> <span class="text-success">static/styles/main.css</span></p>
+        <em>Sample <i class="fa-solid fa-file"></i> <span class="text-success">templates/base.html</span></em>
+<pre class="bg-light"><code>
+    {&#37; load django_bootstrap5 &#37;}
+    {&#37; load static &#37;}
+
+    &#60;!DOCTYPE html&#62;
+    &#60;html lang="en"&#62;
+    &#60;head&#62;
+      &#60;meta charset="UTF-8"&#62;
+      &#60;title&#62;{&#37; block title &#37;}My Notes{&#37; endblock &#37;}&#60;/title&#62;
+      {&#37; bootstrap_css &#37;}
+      &#60;link rel="stylesheet" href="{&#37; static 'styles/main.css' &#37;}"&#62;
+      &#60;link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" /&#62;
+    &#60;/head&#62;
+    &#60;body&#62;
+      &#60;main class="container mt-4"&#62;
+        {&#37; block content &#37;}{&#37; endblock &#37;}
+      &#60;/main&#62;
+
+      {&#37; bootstrap_javascript &#37;}
+    &#60;/body&#62;
+    &#60;/html&#62;
+</code></pre>               
+    </div>
+</div>
+{% endblock %}
